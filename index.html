@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VannGo Gatsby Christmas Party 2026 · Photo Booth Gallery</title>
-<meta name="description" content="The VannGo Gatsby Christmas Party 2026 — champagne, gold, and holiday sparkle, captured in the photo booth. Photos by AS·U·LIKE·IT Entertainment.">
+<meta name="description" content="The VannGo Gatsby Christmas Party 2026 — champagne, gold, and holiday sparkle. Twenty photo booth strips from the night. Photos by AS·U·LIKE·IT Entertainment.">
 <meta property="og:title" content="VannGo Gatsby Christmas Party 2026">
-<meta property="og:description" content="A night of Gatsby glamour and Christmas sparkle — the photo booth gallery. Photos by AS·U·LIKE·IT Entertainment.">
+<meta property="og:description" content="A night of Gatsby glamour and Christmas sparkle — twenty photo booth strips. Photos by AS·U·LIKE·IT Entertainment.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="photos/20261205184222.jpg">
+<meta property="og:image" content="strips/20261205184222.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0b0e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -157,7 +157,7 @@ body{
 }
 .grid{
   display:grid;gap:16px;
-  grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
   max-width:1320px;margin:0 auto;padding:0 20px;
 }
 @media(max-width:560px){
@@ -167,7 +167,7 @@ body{
   position:relative;display:block;overflow:hidden;cursor:pointer;
   background:#0e1014;border:1px solid rgba(200,165,74,.18);
   box-shadow:0 18px 40px -24px rgba(0,0,0,.9);
-  aspect-ratio:2/3;
+  aspect-ratio:562/1263;
   opacity:0;transform:translateY(26px);
   transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .4s,border-color .4s;
 }
@@ -295,14 +295,14 @@ footer .fine{margin-top:26px;font-size:.66rem;letter-spacing:.22em;text-transfor
 <section class="intro">
   <div class="deco-divider"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
   <p>&ldquo;Champagne, candlelight, and a little holiday mischief &mdash; the booth caught all of it.&rdquo;</p>
-  <p class="hint">Tap any photo to enlarge &middot; long&#8209;press to save</p>
+  <p class="hint">Tap any strip to enlarge &middot; long&#8209;press to save</p>
 </section>
 
 <!-- ============ GALLERY ============ -->
 <section class="gallery-section" id="gallery">
   <div class="gallery-head">
     <h2>The Evening</h2>
-    <span class="count" id="count">20 Photographs</span>
+    <span class="count" id="count">20 Strips</span>
   </div>
   <div class="grid" id="grid"></div>
 </section>
@@ -352,7 +352,7 @@ footer .fine{margin-top:26px;font-size:.66rem;letter-spacing:.22em;text-transfor
   ];
 
   var grid = document.getElementById('grid');
-  document.getElementById('count').textContent = FILES.length + (FILES.length === 1 ? ' Photograph' : ' Photographs');
+  document.getElementById('count').textContent = FILES.length + (FILES.length === 1 ? ' Strip' : ' Strips');
 
   FILES.forEach(function(f, i){
     var a = document.createElement('a');
@@ -360,11 +360,11 @@ footer .fine{margin-top:26px;font-size:.66rem;letter-spacing:.22em;text-transfor
     a.href = '#';
     a.setAttribute('aria-label', 'Open photo ' + (i+1));
     var img = document.createElement('img');
-    img.src = 'thumbs/' + f;
-    img.alt = 'VannGo Gatsby Christmas Party photo ' + (i+1);
+    img.src = 'strips-thumbs/' + f;
+    img.alt = 'VannGo Gatsby Christmas Party photo strip ' + (i+1);
     img.loading = i < 6 ? 'eager' : 'lazy';
     img.decoding = 'async';
-    img.width = 640; img.height = 960;
+    img.width = 562; img.height = 1263;
     a.appendChild(img);
     a.addEventListener('click', function(e){ e.preventDefault(); open(i); });
     grid.appendChild(a);
@@ -389,8 +389,8 @@ footer .fine{margin-top:26px;font-size:.66rem;letter-spacing:.22em;text-transfor
 
   function open(i){
     cur = i;
-    lbImg.src = 'photos/' + FILES[cur];
-    lbImg.alt = 'VannGo Gatsby Christmas Party photo ' + (cur+1);
+    lbImg.src = 'strips/' + FILES[cur];
+    lbImg.alt = 'VannGo Gatsby Christmas Party photo strip ' + (cur+1);
     lbCount.textContent = (cur+1) + ' / ' + FILES.length;
     lb.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -401,7 +401,7 @@ footer .fine{margin-top:26px;font-size:.66rem;letter-spacing:.22em;text-transfor
   }
   function step(d){
     cur = (cur + d + FILES.length) % FILES.length;
-    lbImg.src = 'photos/' + FILES[cur];
+    lbImg.src = 'strips/' + FILES[cur];
     lbCount.textContent = (cur+1) + ' / ' + FILES.length;
   }
 
