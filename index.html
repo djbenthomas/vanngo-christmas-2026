@@ -157,8 +157,8 @@ body{
 }
 .grid{
   display:grid;gap:16px;
-  grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
-  max-width:1320px;margin:0 auto;padding:0 20px;
+  grid-template-columns:repeat(auto-fill,minmax(185px,1fr));
+  max-width:1180px;margin:0 auto;padding:0 20px;
 }
 @media(max-width:560px){
   .grid{grid-template-columns:repeat(2,1fr);gap:10px;padding:0 12px}
@@ -167,7 +167,7 @@ body{
   position:relative;display:block;overflow:hidden;cursor:pointer;
   background:#0e1014;border:1px solid rgba(200,165,74,.18);
   box-shadow:0 18px 40px -24px rgba(0,0,0,.9);
-  aspect-ratio:562/1263;
+  aspect-ratio:562/1760;
   opacity:0;transform:translateY(26px);
   transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .4s,border-color .4s;
 }
@@ -364,7 +364,7 @@ footer .fine{margin-top:26px;font-size:.66rem;letter-spacing:.22em;text-transfor
     img.alt = 'VannGo Gatsby Christmas Party photo strip ' + (i+1);
     img.loading = i < 6 ? 'eager' : 'lazy';
     img.decoding = 'async';
-    img.width = 562; img.height = 1263;
+    img.width = 562; img.height = 1760;
     a.appendChild(img);
     a.addEventListener('click', function(e){ e.preventDefault(); open(i); });
     grid.appendChild(a);
